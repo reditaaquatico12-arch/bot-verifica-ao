@@ -62,7 +62,12 @@ client.on('interactionCreate', async (interaction) => {
   const guild = interaction.guild;
   const member = interaction.member;
 
-  const role = guild.roles.cache.find((r) => r.name === VERIFIED_ROLE_NAME);
+  const role = guild.roles.cache.find(
+    (r) => r.name.trim().toLowerCase() === VERIFIED_ROLE_NAME.trim().toLowerCase()
+  );
+
+  // Log de depuração: mostra todos os cargos que o bot está enxergando
+  console.log('Cargos encontrados no servidor:', guild.roles.cache.map((r) => `"${r.name}"`).join(', '));
 
   if (!role) {
     return interaction.reply({
