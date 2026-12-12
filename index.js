@@ -52,6 +52,42 @@ client.on('messageCreate', async (message) => {
     await message.channel.send({ embeds: [embed], components: [row] });
     await message.delete().catch(() => {});
   }
+
+  // Comando pra postar as regras: !regras
+  if (message.content === '!regras') {
+    if (!message.member.permissions.has('Administrator')) {
+      return message.reply('Você precisa ser Administrador pra usar esse comando.');
+    }
+
+    const regrasEmbed = new EmbedBuilder()
+      .setTitle('📜 Regras do Servidor')
+      .setDescription('Liberdade com responsabilidade.')
+      // Troque pela URL da sua imagem (Imgur, Canva exportado, etc). Pode remover essa linha se não quiser banner.
+      .setImage('https://i.imgur.com/SUA-IMAGEM-AQUI.png')
+      .addFields(
+        {
+          name: '01 · Respeito e convivência',
+          value: 'Racismo, homofobia, transfobia e outras formas de discriminação não são permitidas, contra membros ou terceiros. Discordar de uma ideia faz parte; atacar, perseguir, ameaçar ou humilhar alguém, não.',
+        },
+        {
+          name: '02 · Sem spam ou flood',
+          value: 'Evite mandar a mesma mensagem várias vezes ou poluir os canais com conteúdo sem relevância.',
+        },
+        {
+          name: '03 · Conteúdo adequado',
+          value: 'Proibido conteúdo NSFW, gore ou qualquer coisa ilegal nos canais do servidor.',
+        },
+        {
+          name: '04 · Siga a staff',
+          value: 'As decisões da equipe de moderação devem ser respeitadas. Discordou de algo? Procure a staff no privado.',
+        }
+      )
+      .setColor(0x2B2D31)
+      .setFooter({ text: 'Ao permanecer no servidor, você concorda com essas regras.' });
+
+    await message.channel.send({ embeds: [regrasEmbed] });
+    await message.delete().catch(() => {});
+  }
 });
 
 // Lida com o clique no botão
